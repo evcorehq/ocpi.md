@@ -16,12 +16,19 @@ This is an unofficial copy. The official specification is published by the
 The text is that of the tags. The EVRoaming Foundation corrected some of it later: read
 [CORRECTIONS.md](CORRECTIONS.md) before you implement a version.
 
+## Website
+
+<https://evcorehq.github.io/ocpi.md/> has the same text as HTML pages. CI publishes it from `main`.
+
+To build it in `_site/`, run `scripts/build_site.py`.
+
 ## Files
 
 - `OCPI*.md`: the specifications. They are generated, so do not edit them.
 - `spec.d/`: the [unchanged sources](spec.d/README.md), with images and examples.
 - `scripts/convert.py`: writes the `OCPI*.md` files from `spec.d/`.
 - `scripts/test_spec.py`: compares the `OCPI*.md` files with `spec.d/`.
+- `scripts/build_site.py` and `site/`: build the website. `scripts/test_site.py` tests its pages.
 
 ## Convert and test
 
@@ -49,4 +56,6 @@ For each file, the tests check that:
 
 The specification is copyright of its authors, as each file states. It is available under
 [CC BY-ND 4.0](LICENSE.txt), which permits a change of format but not the sharing of a changed text.
-So notes and corrections stay outside the `OCPI*.md` files. The files in `scripts/` have the [MIT licence](scripts/LICENSE).
+So notes and corrections stay outside the `OCPI*.md` files.
+
+The files in `scripts/` and `site/` have the [MIT licence](scripts/LICENSE).

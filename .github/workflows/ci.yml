@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,8 +29,13 @@ jobs:
           tar --extract --gzip --file pandoc.tar.gz --directory "$RUNNER_TEMP"
           rm pandoc.tar.gz
           echo "$RUNNER_TEMP/pandoc-$PANDOC_VERSION/bin" >> "$GITHUB_PATH"
-      - name: Compare the Markdown with the sources
+      - name: Test the Markdown and the website
         run: python3 -m unittest discover --start-directory scripts --verbose
+      - name: Build the website
+        run: scripts/build_site.py _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
 
   lint:
     runs-on: ubuntu-24.04
@@ -43,3 +49,20 @@ jobs:
             README.md
             CORRECTIONS.md
             spec.d/README.md
+            site/*.md
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: [test, lint]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
