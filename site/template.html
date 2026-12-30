@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>$pagetitle$</title>
+<meta name="description" content="$description$">
+$if(canonical)$
+<link rel="canonical" href="$canonical$">
+$endif$
+$if(noindex)$
+<meta name="robots" content="noindex">
+$endif$
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OCPI specifications">
+<meta property="og:title" content="$pagetitle$">
+<meta property="og:description" content="$description$">
+$if(canonical)$
+<meta property="og:url" content="$canonical$">
+$endif$
+<meta property="og:image" content="$siteurl$assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OCPI specifications: OCPI 2.1.1, 2.2.1 and 2.3.0 as plain HTML. Unofficial copy.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="$base$assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="$base$assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="$base$assets/apple-touch-icon.png">
+<link rel="stylesheet" href="$base$assets/style.css">
+<script src="$base$assets/notice.js"></script>
+</head>
+<body>
+<nav>
+<a href="$base$index.html">Index</a> |
+<a href="$base$ocpi211.html">OCPI 2.1.1</a> |
+<a href="$base$ocpi221.html">OCPI 2.2.1</a> |
+<a href="$base$ocpi230.html">OCPI 2.3.0</a> |
+<a href="$base$ocpi230-payments.html">Payments</a> |
+<a href="$base$ocpi230-bookings.html">Bookings</a> |
+<a href="$base$corrections.html">Corrections</a>
+$if(source)$<span class="source"><a href="$source$">Markdown source</a></span>$endif$
+</nav>
+<main>
+$body$
+</main>
+<aside class="notice" id="notice" aria-label="About this site">
+<p><strong>Unofficial copy.</strong> The EVRoaming Foundation publishes the
+OCPI specification, under
+<a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>.
+Only the format differs here. The official documents are on the
+<a href="https://evroaming.org/">EVRoaming Foundation website</a>.</p>
+<button type="button" id="notice-ok">I understand</button>
+</aside>
+</body>
+</html>
