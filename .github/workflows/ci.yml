@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # Another version can write the same text in another layout.
+      ASCIIDOCTOR_VERSION: 2.0.26
+      PANDOC_VERSION: 3.1.3
+      PANDOC_SHA256: 74bc434908e4d858b3edbfd6271d2e9e499477837e5df1d630df4e62f113803d
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Asciidoctor and Pandoc
+        run: |
+          sudo gem install --no-document asciidoctor --version "$ASCIIDOCTOR_VERSION"
+          curl --fail --silent --show-error --location --output pandoc.tar.gz \
+            "https://github.com/jgm/pandoc/releases/download/$PANDOC_VERSION/pandoc-$PANDOC_VERSION-linux-amd64.tar.gz"
+          echo "$PANDOC_SHA256  pandoc.tar.gz" | sha256sum --check
+          tar --extract --gzip --file pandoc.tar.gz --directory "$RUNNER_TEMP"
+          rm pandoc.tar.gz
+          echo "$RUNNER_TEMP/pandoc-$PANDOC_VERSION/bin" >> "$GITHUB_PATH"
+      - name: Compare the Markdown with the sources
+        run: python3 -m unittest discover --start-directory scripts --verbose
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DavidAnson/markdownlint-cli2-action@36744e48c825cb8d549f6353f8837505de1922c7 # v25.1.0
+        with:
+          config: .markdownlint.yaml
+          globs: |
+            README.md
+            CORRECTIONS.md
+            spec.d/README.md
