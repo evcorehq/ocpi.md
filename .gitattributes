@@ -1,0 +1,2 @@
+# The sources stay byte for byte as published.
+spec.d/2.*/** -text
